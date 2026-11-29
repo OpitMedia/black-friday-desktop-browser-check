@@ -18,9 +18,3 @@ jobs:
       - run: ci/node_modules/.bin/playwright install --with-deps --no-shell chromium
       - name: Exercise the site on loopback in headed Chromium
         run: xvfb-run -a node ci/browser.mjs
-      - name: Verify local screenshots
-        run: |
-          for image in ci/output/*.png; do
-            identify "$image"
-            sha256sum "$image"
-          done

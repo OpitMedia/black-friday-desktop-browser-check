@@ -112,7 +112,31 @@ try {
     await context.close();
   }
   assert.deepEqual(failures, []);
+  const verifier = await browser.newPage();
+  for (const capture of report.captures) {
+    const file = await readFile(new URL(capture.name, output));
+    assert.equal(createHash('sha256').update(file).digest('hex'), capture.sha256);
+    const decoded = await verifier.evaluate(async data => {
+      const blob = await (await fetch('data:image/png;base64,' + data)).blob();
+      const image = await createImageBitmap(blob);
+      const canvas = new OffscreenCanvas(image.width, image.height);
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(image, 0, 0);
+      const pixels = ctx.getImageData(0, 0, image.width, image.height).data;
+      let dark = 0;
+      let light = 0;
+      for (let i = 0; i < pixels.length; i += 4) {
+        if (pixels[i] < 120 && pixels[i + 1] < 120 && pixels[i + 2] < 120) dark++;
+        if (pixels[i] > 230 && pixels[i + 1] > 230 && pixels[i + 2] > 230) light++;
+      }
+      return { width: image.width, height: image.height, dark, light };
+    }, file.toString('base64'));
+    assert.equal(decoded.width, capture.width);
+    assert.equal(decoded.height, capture.height);
+    assert(decoded.dark > 1000 && decoded.light > 1000, 'Blank or unreadable capture');
+  }
   report.dealsTestedPerViewport = deals.length;
+  console.log(JSON.stringify(report));
   await writeFile(new URL('environment.json', output), JSON.stringify(report, null, 2) + '\n');
 } finally {
   server.kill();
