@@ -20,3 +20,14 @@ jobs:
         run: xvfb-run -a node ci/browser.mjs
       - name: Check Desk Register filters, capture screenshots and build dossier
         run: xvfb-run -a node ci/register-runner.mjs
+      - name: Preserve final renders and dossier
+        uses: actions/upload-artifact@v4
+        with:
+          name: desk-register-final
+          path: |
+            register-output/screenshots/1-register.png
+            register-output/screenshots/2-charging.png
+            register-output/screenshots/3-phone-filter.png
+            register-output/dossier.json
+          if-no-files-found: error
+          retention-days: 1
