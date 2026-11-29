@@ -12,7 +12,8 @@ export async function checkRegister({ viewport, navigate, evaluate, waitFor, cap
     await waitFor('document.querySelectorAll("article").length === 27');
     assert.equal(await cards(),27);
     async function checkLayout() {
-      assert.deepEqual(await evaluate('[innerWidth,innerHeight,document.documentElement.scrollWidth]'),[width,height,width]);
+      assert.deepEqual(await evaluate('[innerWidth,innerHeight]'),[width,height]);
+      assert(await evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth'), 'Horizontal overflow');
     }
     await checkLayout();
     assert(await evaluate('[...document.querySelectorAll("article")].every(a => a.querySelector(".shop").href.startsWith("https://") && a.querySelector(".source").textContent.includes("UTC"))'));
