@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#193f33"><link rel="icon" href="data:,">
+<title>Desk Register · Black Friday price checks</title>
+<link rel="stylesheet" href="./style.css"><script type="module" src="./board.js"></script>
+</head>
+<body>
+<header><strong>Desk Register</strong><span>Black Friday / Cyber Monday 2026</span></header>
+<main>
+<section class="intro"><div><p class="kicker">US desk equipment</p><h1>The price register.</h1><p>Shop checked keyboard, charging and connectivity deals. Prices are in US dollars.</p></div><aside><b id="stats"></b><small>Store prices checked<br>29 November 2026 UTC</small></aside></section>
+<form id="controls">
+<label>Search<input type="search" id="search" placeholder="Product or variant"></label>
+<label>Category<select id="category"><option value="">All categories</option></select></label>
+<label>Store<select id="store"><option value="">All stores</option></select></label>
+<label>Discount<select id="discount"><option value="0">Any discount</option><option value="15">15% or more</option><option value="25">25% or more</option><option value="40">40% or more</option></select></label>
+</form>
+<section aria-label="Offers"><div class="toolbar"><h2 id="count" aria-live="polite"></h2><label>Sort <select id="sort"><option value="percent">Highest discount</option><option value="saving">Most dollars saved</option><option value="price">Lowest price</option></select></label></div>
+<div class="grid" id="list"></div></section>
+</main>
+<template id="card"><article><div class="cardhead"><small class="category"></small><strong class="off"></strong></div><h3></h3><p class="variant"></p><div class="pricing"><b></b> <del></del></div><p class="assessment"></p><footer><a class="shop"></a><a class="source"></a></footer></article></template>
+</body></html>
